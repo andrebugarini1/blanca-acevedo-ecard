@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+        content="Tarjeta Digital de Blanca Acevedo, Agente Profesional de Seguros y Finanzas Personales">
+
+    <meta name="author" content="Andre Bugarini">
+
+    <title>Blanca Acevedo | eCard</title>
+
+    <!-- Icono de la pestaña -->
+
+<link
+    rel="icon"
+    type="image/png"
+    href="assets/images/favicon.png">
+
+<link
+    rel="apple-touch-icon"
+    href="assets/images/favicon.png">
+ 
+    <!-- Google Fonts -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+<!-- Font Awesome -->
+
+   <link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">        
+
+<!-- CSS -->
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<!-- ========================= -->
+<!-- MODAL COMPARTIR -->
+<!-- ========================= -->
+
+<div id="share-modal" class="modal hidden">
+
+    <div class="modal-content">
+
+        <h2>Compartir eCard</h2>
+
+        <button id="share-whatsapp">
+
+            <i class="fa-brands fa-whatsapp"></i>
+
+            WhatsApp
+
+        </button>
+
+        <button id="share-email">
+
+            <i class="fa-solid fa-envelope"></i>
+
+            Correo
+
+        </button>
+
+        <button id="copy-link">
+
+            <i class="fa-solid fa-link"></i>
+
+            Copiar enlace
+
+        </button>
+
+        <button id="show-qr">
+
+            <i class="fa-solid fa-qrcode"></i>
+
+            Código QR
+
+        </button>
+
+        <button id="close-modal">
+
+            Cerrar
+
+        </button>
+
+    </div>
+
+</div>
+ 
+<div id="promotions-modal" class="modal hidden">
+
+    <div class="catalog-modal-content promotions-modal-content">
+
+        <div class="modal-header">
+
+            <h2>Promociones</h2>
+
+            <button
+                class="modal-close-button"
+                data-close-modal="promotions-modal"
+                type="button"
+                aria-label="Cerrar promociones">
+
+                <i class="fa-solid fa-xmark"></i>
+
+            </button>
+
+        </div>
+
+        <p class="modal-notice">
+            Promociones vigentes sujetas a condiciones y disponibilidad.
+        </p>
+
+        <div id="promotions-container" class="promotions-container"></div>
+
+    </div>
+
+</div>
+
+<div id="products-modal" class="modal hidden">
+
+    <div class="catalog-modal-content">
+
+        <div class="modal-header">
+
+            <h2>Explora mis productos</h2>
+
+            <button
+                class="modal-close-button"
+                data-close-modal="products-modal"
+                type="button"
+                aria-label="Cerrar productos">
+
+                <i class="fa-solid fa-xmark"></i>
+
+            </button>
+
+        </div>
+
+        <label class="catalog-search">
+
+            <i class="fa-solid fa-magnifying-glass"></i>
+
+            <input
+                id="products-search"
+                type="search"
+                placeholder="Buscar un producto">
+
+        </label>
+
+        <div id="products-container" class="catalog-grid"></div>
+
+    </div>
+
+</div>
+<div id="quote-modal" class="modal hidden">
+
+    <div class="catalog-modal-content">
+
+        <div class="modal-header">
+
+            <h2>Solicita una cotización</h2>
+
+            <button
+                class="modal-close-button"
+                data-close-modal="quote-modal"
+                type="button"
+                aria-label="Cerrar cotización">
+
+                <i class="fa-solid fa-xmark"></i>
+
+            </button>
+
+        </div>
+
+        <p class="modal-notice important-notice">
+            Las asesorías y cotizaciones son gratuitas y sin compromiso.
+        </p>
+
+        <p class="quote-instruction">
+            Selecciona el producto que deseas cotizar:
+        </p>
+
+        <div id="quote-products-container" class="catalog-grid"></div>
+
+        <button id="confirm-quote-button" class="confirm-quote-button hidden" type="button">
+
+            <i class="fa-brands fa-whatsapp"></i>
+
+            Cotizar por WhatsApp
+
+        </button>
+
+    </div>
+
+</div>
+<div class="ecard">
+
+        <!-- ========================= -->
+        <!-- HEADER -->
+        <!-- ========================= -->
+
+        <header>
+
+            <div class="banner">
+
+                <img src="assets/images/banner.jpg" alt="Banner Blanca Acevedo">
+
+                <div class="banner-overlay"></div>
+
+                <button class="share-button">
+
+                    Compartir Ecard
+                
+
+                </button>
+
+            </div>
+
+        </header>
+
+        <!-- ========================= -->
+        <!-- HERO -->
+        <!-- ========================= -->
+
+        <main>
+
+            <section id="hero">
+
+                <div class="profile-image">
+
+                    <img src="assets/images/blanca.jpg" alt="Blanca Acevedo">
+
+                </div>
+
+                <div class="profile-content">
+
+                    <h1>Blanca Acevedo</h1>
+
+                    <p>
+
+                        Agente Profesional de Seguros y Finanzas Personales
+
+                    </p>
+
+                    <!-- Redes -->
+
+                  <div class="social-links">
+
+    <a
+        href="https://www.facebook.com/profile.php?id=61591660244460&locale=es_LA"
+        id="facebook-link"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Abrir Facebook de Blanca Acevedo"
+        title="Facebook">
+
+        <i class="fa-brands fa-facebook-f"></i>
+
+    </a>
+
+    <a
+        href="https://www.instagram.com/blancaacevedoseguros/"
+        id="instagram-link"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Abrir Instagram de Blanca Acevedo"
+        title="Instagram">
+
+        <i class="fa-brands fa-instagram"></i>
+
+    </a>
+
+    <a
+        href="https://www.linkedin.com/in/blanca-acevedo-8911b622b/"
+        id="linkedin-link"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Abrir LinkedIn de Blanca Acevedo"
+        title="LinkedIn">
+
+        <i class="fa-brands fa-linkedin-in"></i>
+
+    </a>
+
+</div>
+
+                </div>
+
+            </section>
+
+            <!-- ========================= -->
+            <!-- BOTONES DE CONTACTO -->
+            <!-- ========================= -->
+
+           <section
+    id="contact-actions"
+    aria-label="Opciones de contacto">
+
+    <button
+        class="action-button"
+        id="call-button"
+        type="button"
+        aria-label="Llamar a Blanca Acevedo"
+        title="Llamar">
+
+        <i class="fa-solid fa-phone"></i>
+
+    </button>
+
+    <button
+        class="action-button whatsapp"
+        id="whatsapp-button"
+        type="button"
+        aria-label="Enviar mensaje por WhatsApp a Blanca Acevedo"
+        title="WhatsApp">
+
+        <i class="fa-brands fa-whatsapp"></i>
+
+    </button>
+
+    <button
+        class="action-button"
+        id="email-button"
+        type="button"
+        aria-label="Enviar correo a Blanca Acevedo"
+        title="Correo">
+
+        <i class="fa-regular fa-envelope"></i>
+
+    </button>
+
+</section>
+
+            <!-- ========================= -->
+            <!-- PRODUCTOS -->
+            <!-- ========================= -->
+
+            <section id="products-preview">
+
+                <button id="products-button">
+
+                    Explora mis Productos
+
+                </button>
+
+            </section>
+
+        </main>
+
+
+<!-- ========================= -->
+<!-- DETALLE DEL PRODUCTO -->
+<!-- ========================= -->
+
+<div id="product-detail-modal" class="modal hidden">
+
+    <div class="product-detail-content">
+
+        <div class="modal-header">
+
+            <h2 id="product-detail-title">
+                Información del seguro
+            </h2>
+
+            <button
+                class="modal-close-button"
+                data-close-modal="product-detail-modal"
+                type="button"
+                aria-label="Cerrar información del producto">
+
+                <i class="fa-solid fa-xmark"></i>
+
+            </button>
+
+        </div>
+
+        <img
+            id="product-detail-image"
+            class="product-detail-image"
+            src="assets/images/logo.png"
+            alt="Producto de seguros">
+
+        <div class="product-detail-body">
+
+            <p id="product-detail-description"></p>
+
+            <h3>¿Para qué puede servirte?</h3>
+
+            <ul id="product-detail-benefits"></ul>
+
+            <div class="product-detail-warning">
+
+                <i class="fa-solid fa-circle-info"></i>
+
+                <p>
+                    Las coberturas, costos, deducibles, sumas aseguradas,
+                    exclusiones y requisitos cambian según la aseguradora
+                    y el plan elegido. Blanca puede ayudarte a comparar
+                    alternativas durante una asesoría gratuita y sin compromiso.
+                </p>
+
+            </div>
+
+            <button
+                id="product-detail-whatsapp"
+                class="product-detail-whatsapp"
+                type="button">
+
+                <i class="fa-brands fa-whatsapp"></i>
+
+                Solicitar asesoría por WhatsApp
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ========================= -->
+<!-- MODAL DE COTIZACIÓN -->
+<!-- ========================= -->
+
+<div id="quote-modal" class="modal hidden">
+
+    <div class="catalog-modal-content">
+
+        <div class="modal-header">
+
+            <h2>Cotiza tu protección</h2>
+
+            <button
+                class="modal-close-button"
+                data-close-modal="quote-modal"
+                type="button"
+                aria-label="Cerrar cotización">
+
+                <i class="fa-solid fa-xmark"></i>
+
+            </button>
+
+        </div>
+
+        <p class="modal-notice important-notice">
+            Recibe una asesoría personalizada, gratuita y sin compromiso
+            para identificar la opción de protección que mejor se adapta
+            a tus necesidades.
+        </p>
+
+        <p class="quote-instruction">
+            Selecciona el producto que deseas cotizar:
+        </p>
+
+        <div
+            id="quote-products-container"
+            class="catalog-grid">
+        </div>
+
+        <div
+            id="selected-quote-summary"
+            class="selected-quote-summary hidden">
+
+            <span>Producto seleccionado:</span>
+
+            <strong id="selected-quote-name"></strong>
+
+        </div>
+
+        <button
+            id="confirm-quote-button"
+            class="confirm-quote-button hidden"
+            type="button">
+
+            <i class="fa-brands fa-whatsapp"></i>
+
+            Cotizar por WhatsApp
+
+        </button>
+
+    </div>
+
+</div>
+        <!-- ========================= -->
+        <!-- MENÚ INFERIOR -->
+        <!-- ========================= -->
+
+       <nav class="bottom-navigation">
+
+    <button
+        class="nav-item"
+        id="schedule-button"
+        type="button">
+
+        <i class="fa-solid fa-calendar-check"></i>
+
+        <span>Agendar</span>
+
+    </button>
+
+    <div class="center-nav-item">
+
+        <button
+            class="center-button"
+            id="promotions-button"
+            type="button"
+            aria-label="Ver promociones">
+
+            <i class="fa-solid fa-tags"></i>
+
+        </button>
+
+        <span>Promociones</span>
+
+    </div>
+
+    <button
+        class="nav-item"
+        id="quote-button"
+        type="button">
+
+        <i class="fa-regular fa-file-lines"></i>
+
+        <span>Cotizar</span>
+
+    </button>
+
+</nav>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
